@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Fuente romántica -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>Nuestros Recuerdos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffe6e6; /* rosa claro */
+            overflow-x: hidden;
+        }
+
+        header {
+            background: rgba(255, 0, 0, 0.75);
+            color: white;
+            padding: 15px;
+            margin: 15px auto;
+            width: 80%;
+            border-radius: 25px;
+            text-align: center;
+            font-size: 48px;
+            font-family: 'Great Vibes', cursive;
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+
+        .timeline {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .memory {
+            background: transparent;
+            padding: 20px;
+            animation: fadeIn 1.5s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* ZIG-ZAG DERECHA - IZQUIERDA */
+        .memory:nth-child(odd) {
+            flex-direction: row-reverse;
+            text-align: right;
+        }
+        .memory:nth-child(even) {
+            flex-direction: row;
+            text-align: left;
+        }
+
+        .memory h3 {
+            margin-top: 0;
+            color: #cc0000;
+            font-size: 22px;
+        }
+
+        video {
+            width: 100%;
+            max-width: 350px;
+            aspect-ratio: 9 / 16;
+            border-radius: 12px;
+            object-fit: cover;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        video:hover {
+            transform: scale(1.06);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+        }
+
+        /* 🔵 Imagen circular al costado con animación de clic */
+        .foto-circular {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.6s ease;
+        }
+
+        /* Mensaje de texto estilo cuadrado con bordes curvos */
+        .mensaje-texto {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 160px;
+            height: 120px;
+            border-radius: 20px;
+            background: #ffcccc;
+            color: #cc0000;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.6s ease;
+            cursor: pointer;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .desc { cursor: pointer; }
+
+        .heart {
+            position: fixed;
+            color: #ff0000;
+            font-size: 70px;
+            animation: float 8s linear infinite;
+            top: 100vh;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(-120vh) translateX(30px) scale(1.8); opacity: 0; }
+        }
+    </style>
+
+    <style>
+        .cursor-emoji {
+            position: fixed;
+            font-size: 28px;
+            pointer-events: none;
+            animation: emojiFloat 2.2s ease-out forwards;
+            z-index: 9999;
+        }
+
+        @keyframes emojiFloat {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-60px) scale(1.8); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<header>Nuestra Historia ❤️</header>
+
+<div class="timeline">
+
+    <!-- 10 VIDEOS CON FOTO CIRCULAR Y MENSAJE -->
+    <div class="memory">
+        <div class="contenedor-foto">
+            <img class="foto-circular" src="imagenes/jpg1.jpg" onclick="toggleFotoMensaje(this)">
+            <div class="mensaje-texto" onclick="toggleFotoMensaje(this)">Lo siento mucho, mi amor 💔🙏. No fue mi intención herirte y quiero que sepas que siempre pienso en ti 💖✨.</div>
+        </div>
+        <div>
+            <h3>A tu lado, cada momento se vuelve eterno❤</h3>
+            <p class="desc" onclick="mostrarDescripcion(this)">abrir y leer ❤</p>
+            <p class="texto-real" style="display:none; opacity:0;">Tus ojos son mi cielo 💖
+y tu abrazo mi consuelo 💞</p>
+            <video controls><source src="videos/video.mp4"></video>
+        </div>
+    </div>
+
+    <div class="memory">
+        <div class="contenedor-foto">
+            <img class="foto-circular" src="imagenes/jpg2.jpg" onclick="toggleFotoMensaje(this)">
+            <div class="mensaje-texto" onclick="toggleFotoMensaje(this)">Eres mi sol 💛☀️, siempre iluminas mis días con tu sonrisa y llenas mi corazón de alegría 💖💘.</div>
+        </div>
+        <div>
+            <h3>Eres mi lugar favorito en el mundo❤</h3>
+            <p class="desc" onclick="mostrarDescripcion(this)">abrir y leer ❤</p>
+            <p class="texto-real" style="display:none; opacity:0;">Cada beso tuyo 💋
+es un universo 💘</p>
+            <video controls><source src="videos/video1.mp4"></video>
+        </div>
+    </div>
+
+    <div class="memory">
+        <div class="contenedor-foto">
+            <img class="foto-circular" src="imagenes/jpg3.jpg" onclick="toggleFotoMensaje(this)">
+            <div class="mensaje-texto" onclick="toggleFotoMensaje(this)">Perdóname, corazón 💕😢. Cada día sin tu sonrisa me duele, y quiero enmendar mi error 💖💘.</div>
+        </div>
+        <div>
+            <h3>Tu sonrisa es mi mejor recuerdo❤</h3>
+            <p class="desc" onclick="mostrarDescripcion(this)">abrir y leer ❤</p>
+            <p class="texto-real" style="display:none; opacity:0;">Contigo el tiempo se vuelve luz 💓
+y cada instante es nuestro amor 💗</p>
+            <video controls><source src="videos/video2.mp4"></video>
+        </div>
+    </div>
+
+    <div class="memory">
+        <div class="contenedor-foto">
+            <img class="foto-circular" src="imagenes/jpg4.jpg" onclick="toggleFotoMensaje(this)">
+            <div class="mensaje-texto" onclick="toggleFotoMensaje(this)">Cada vez que te veo 😍💖 siento que el mundo se detiene y solo existimos tú y yo 💞🌹.</div>
+        </div>
+        <div>
+            <h3>Contigo, todo tiene sentido❤</h3>
+            <p class="desc" onclick="mostrarDescripcion(this)">abrir y leer ❤</p>
+            <p class="texto-real" style="display:none; opacity:0;">Tus manos en las mías 🤝
+mi corazón late fuerte ❤️</p>
+            <video controls><source src="videos/video3.mp4"></video>
+        </div>
+    </div>
+
+    <div class="memory">
+        <div class="contenedor-foto">
+            <img class="foto-circular" src="imagenes/jpg5.jpg" onclick="toggleFotoMensaje(this)">
+            <div class="mensaje-texto" onclick="toggleFotoMensaje(this)">Siento haberte hecho daño 💔💞. Eres lo más importante en mi vida y haré todo por que vuelvas a sonreír 💖🌹.</div>
+        </div>
+        <div>
+            <h3>Amarte es la aventura más bonita❤</h3>
+            <p class="desc" onclick="mostrarDescripcion(this)">abrir y leer ❤</p>
+            <p class="texto-real" style="display:none; opacity:0;">Eres mi camino 💖
+mi luna y mi sol 💛💖</p>
+            <video controls><source src="videos/video4.mp4"></video>
+        </div>
+    </div>
+
+    <div class="memory">
+        <div class="contenedor-foto">
+            <img class="foto-circular" src="imagenes/jpg6.jpg" onclick="toggleFotoMensaje(this)">
+            <div class="mensaje-texto" onclick="toggleFotoMensaje(this)">Tu amor 💖🌟 me da fuerza y esperanza cada día, y no puedo imaginar mi vida sin ti 💞❤️.</div>
+        </div>
+        <div>
+            <h3>Nuestro amor cabe en una mirada❤</h3>
+            <p class="desc" onclick="mostrarDescripcion(this)">abrir y leer ❤</p>
+            <p class="texto-real" style="display:none; opacity:0;">En tus ojos veo un mar sin fin 🌊💘
+donde naufrago feliz 💞</p>
+            <video controls><source src="videos/video5.mp4"></video>
+        </div>
+    </div>
+
+    <div class="memory">
+        <div class="contenedor-foto">
+            <img class="foto-circular" src="imagenes/jpg7.jpg" onclick="toggleFotoMensaje(this)">
+            <div class="mensaje-texto" onclick="toggleFotoMensaje(this)">Perdóname, amor mío 💖😔. Me equivoqué y te prometo aprender para que nuestro amor siempre crezca 💞❤️.</div>
+        </div>
+        <div>
+            <h3>Gracias por hacer mi vida más dulce❤</h3>
+            <p class="desc" onclick="mostrarDescripcion(this)">abrir y leer ❤</p>
+            <p class="texto-real" style="display:none; opacity:0;">Amarte es sencillo 💝
+como el viento y el mar 🌬️🌊💖</p>
+            <video controls><source src="videos/video6.mp4"></video>
+        </div>
+    </div>
+
+    <div class="memory">
+        <div class="contenedor-foto">
+            <img class="foto-circular" src="imagenes/jpg8.jpg" onclick="toggleFotoMensaje(this)">
+            <div class="mensaje-texto" onclick="toggleFotoMensaje(this)">Eres mi persona favorita 💖💛, mi confidente, mi alegría y mi paz 🌹💘. Gracias por ser tú siempre 💞✨.</div>
+        </div>
+        <div>
+            <h3>Eres mi historia favorita❤</h3>
+            <p class="desc" onclick="mostrarDescripcion(this)">abrir y leer ❤</p>
+            <p class="texto-real" style="display:none; opacity:0;">Tu nombre en mi boca 💋
+es un dulce cantar 💗</p>
+            <video controls><source src="videos/video7.mp4"></video>
+        </div>
+    </div>
+
+    <div class="memory">
+        <div class="contenedor-foto">
+            <img class="foto-circular" src="imagenes/jpg9.jpg" onclick="toggleFotoMensaje(this)">
+            <div class="mensaje-texto" onclick="toggleFotoMensaje(this)">Sé que fallé 💔😢, pero mi amor por ti nunca cambia 💖✨. Por favor, déjame demostrarte que puedo hacerlo mejor 💘💞.</div>
+        </div>
+        <div>
+            <h3>Tu abrazo es mi hogar❤</h3>
+            <p class="desc" onclick="mostrarDescripcion(this)">abrir y leer ❤</p>
+            <p class="texto-real" style="display:none; opacity:0;">Cada día contigo 💞
+es poesía y color 🌈❤️</p>
+            <video controls><source src="videos/video8.mp4"></video>
+        </div>
+    </div>
+
+    <div class="memory">
+        <div class="contenedor-foto">
+            <img class="foto-circular" src="imagenes/jpg10.jpg" onclick="toggleFotoMensaje(this)">
+            <div class="mensaje-texto" onclick="toggleFotoMensaje(this)">Eres increíble 💕✨, no solo por lo que haces, sino por la manera en que haces que todo a tu alrededor brille 💖💘.</div>
+        </div>
+        <div>
+            <h3>Cada día contigo es un tesoro❤</h3>
+            <p class="desc" onclick="mostrarDescripcion(this)">abrir y leer ❤</p>
+            <p class="texto-real" style="display:none; opacity:0;">Si me das tu mano 🤝
+caminaré sin miedo 💖💛</p>
+            <video controls><source src="videos/video9.mp4"></video>
+        </div>
+    </div>
+
+</div>
+
+<!-- SCRIPTS -->
+<script>
+function crearCorazon() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+}
+setInterval(crearCorazon, 450);
+</script>
+
+<script>
+function crearEmoji(x, y) {
+    const romanticEmojis = ["❤️","💕","💖","💘","💞","💗","💓","💟","😘","🥰","💑"];
+    const emoji = document.createElement("div");
+    emoji.classList.add("cursor-emoji");
+    emoji.innerHTML = romanticEmojis[Math.floor(Math.random()*romanticEmojis.length)];
+    emoji.style.left = x + "px";
+    emoji.style.top = y + "px";
+    document.body.appendChild(emoji);
+    setTimeout(()=>emoji.remove(),2200);
+}
+
+let lastEmojiTime = 0;
+document.addEventListener("mousemove", e=>{
+    if(Date.now()-lastEmojiTime>=300){
+        crearEmoji(e.clientX,e.clientY);
+        lastEmojiTime=Date.now();
+    }
+});
+</script>
+
+<script>
+function mostrarDescripcion(e){
+    const t=e.nextElementSibling;
+    if(t.style.display==="none"){
+        t.style.display="block";
+        t.style.opacity=1;
+        t.style.animation="escribir 2.5s steps(40) forwards";
+    } else {
+        t.style.display="none";
+        t.style.opacity=0;
+    }
+}
+
+// Función para alternar entre foto y mensaje (clic en ambos elementos)
+function toggleFotoMensaje(element) {
+    const contenedor = element.parentElement;
+    const img = contenedor.querySelector('.foto-circular');
+    const mensaje = contenedor.querySelector('.mensaje-texto');
+
+    if (img.style.opacity !== "0") {
+        // Mostrar mensaje
+        img.style.opacity = 0;
+        img.style.transform = "scale(0)";
+        mensaje.style.opacity = 1;
+        mensaje.style.transform = "scale(1)";
+    } else {
+        // Volver a mostrar la imagen
+        img.style.opacity = 1;
+        img.style.transform = "scale(1)";
+        mensaje.style.opacity = 0;
+        mensaje.style.transform = "scale(0)";
+    }
+}
+</script>
+
+<style>
+@keyframes escribir {
+    0% { clip-path: inset(0 100% 0 0); opacity: 0; transform: translateY(10px); }
+    50% { opacity: 1; }
+    100% { clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0); }
+}
+</style>
+
+</body>
+</html>
